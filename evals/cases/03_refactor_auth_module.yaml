@@ -1,0 +1,23 @@
+# 示例任务：refactor（结构改进，不改变外部行为）。
+id: refactor_auth_module
+category: refactor
+difficulty: hard
+base_commit: HEAD
+timeout_seconds: 600
+
+prompt: |
+  认证模块当前职责过多、难以测试，请在不改变任何外部行为的前提下拆分
+  令牌签发、校验与权限判断，保持全部既有测试通过，并为拆分后的单元补充测试。
+
+setup:
+  - pip install -e .
+
+checks:
+  test_command: "pytest tests/test_auth -q"
+  lint_command: "ruff check ."
+  must_not_modify:
+    - "src/public_api/**"
+
+judge:
+  rubric: default_rubric
+  pass_threshold: 4

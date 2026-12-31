@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MewCode 评测报告</title><style>
+:root {
+  --accent: #0f766e;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --bg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px; background: var(--bg);
+  color: #0f172a;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+}
+h1 { font-size: 24px; margin: 0 0 4px; }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+.cards {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin-bottom: 28px;
+}
+.card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.card .label { color: var(--muted); font-size: 13px; }
+.card .value { font-size: 26px; font-weight: 650; margin-top: 6px; }
+.card .value.accent { color: var(--accent); }
+section { margin-bottom: 28px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+table { width: 100%; border-collapse: collapse; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; font-size: 14px;
+  border-bottom: 1px solid var(--border); }
+th { background: #f1f5f9; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+td.na { color: var(--muted); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.badge.fail { background: #fee2e2; color: #991b1b; }
+details { background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+pre { white-space: pre-wrap; word-break: break-word; font-size: 13px;
+  color: #334155; margin: 12px 0 0; }
+</style></head><body><h1>MewCode 离线评测报告</h1><p class="subtitle">任务数：1 · 客观判据 + LLM-as-Judge</p><div class="cards"><div class="card"><div class="label">评测任务数</div><div class="value">1</div></div><div class="card"><div class="label">任务成功率</div><div class="value accent">100.00%</div></div><div class="card"><div class="label">平均轮次</div><div class="value">9.0</div></div><div class="card"><div class="label">平均成本 (USD)</div><div class="value">0.024165</div></div><div class="card"><div class="label">工具失败率</div><div class="value">21.43%</div></div></div><section><h2>北极星指标</h2><table><tr><th>指标</th><th>值</th></tr><tr><td>任务成功率</td><td>100.00%</td></tr><tr><td>成功 / 总数</td><td>1 / 1</td></tr><tr><td>平均轮次（中位数）</td><td>9.0（9.0）</td></tr><tr><td>平均 Token（中位数）</td><td>10835.0（10835.0）</td></tr><tr><td>平均 / 总美元成本</td><td>0.024165 / 0.024165</td></tr><tr><td>工具失败率</td><td>21.43%</td></tr><tr><td>触发压缩任务数</td><td>0</td></tr><tr><td>压缩质量损失</td><td>N/A</td></tr><tr><td>缓存命中率</td><td>N/A（Trace 未采集 cache_read）</td></tr><tr><td>TTFT P50 / P95 (ms)</td><td>0.0 / 0.0</td></tr><tr><td>任务时长 P50 / P95 (ms)</td><td>65403.25 / 65403.25</td></tr><tr><td>错误率</td><td>0.00%</td></tr><tr><td>平均每任务重试次数</td><td>0.0</td></tr></table></section><section><h2>工具失败下钻</h2><table><tr><th>工具</th><th>调用数</th><th>失败数</th><th>失败率</th></tr><tr><td>ReadFile</td><td>7</td><td>3</td><td>42.86%</td></tr><tr><td>Bash</td><td>5</td><td>0</td><td>0.0%</td></tr><tr><td>Glob</td><td>1</td><td>0</td><td>0.0%</td></tr><tr><td>EditFile</td><td>1</td><td>0</td><td>0.0%</td></tr></table></section><section><h2>每任务明细（下钻）</h2><table><tr><th>任务</th><th>结果</th><th>结束状态</th><th>轮次</th><th>Token</th><th>成本</th><th>时长(ms)</th><th>压缩</th><th>工具调用/失败</th><th>Judge 加权分</th></tr><tr><td>fix_login_status</td><td><span class="badge ok">通过</span></td><td>completed</td><td>9</td><td>10835</td><td>0.024165</td><td>65403.25</td><td>否</td><td>14/3</td><td>4.5</td></tr></table></section><section><h2>裁判团评审与一致性校准</h2><p class="subtitle">任务 fix_login_status · 裁判团平均加权分 4.5 · 标签单位：dimension_score</p><table><tr><th>裁判组合</th><th>样本数</th><th>原始一致率</th><th>Cohen's Kappa</th><th>Spearman</th></tr><tr><td>deepseek-v4-pro-0813 ↔ glm-5.3</td><td>5</td><td>0.6</td><td>0.3333</td><td>0.1863</td></tr></table><p class="subtitle">各裁判独立打分（维度分）</p><table><tr><th>裁判模型</th><th>加权分</th><th>correctness</th><th>adherence</th><th>code_quality</th><th>minimalism</th><th>testing</th><th>结论</th></tr><tr><td>deepseek-v4-pro-0813</td><td>4.2</td><td>5</td><td>4</td><td>5</td><td>3</td><td>4</td><td><span class="badge ok">通过</span></td></tr><tr><td>glm-5.3</td><td>4.8</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td><span class="badge ok">通过</span></td></tr></table></section><details><summary>查看原始指标 JSON</summary><pre>{&#x27;task_count&#x27;: 1, &#x27;success_count&#x27;: 1, &#x27;success_rate&#x27;: 1.0, &#x27;avg_turns&#x27;: 9.0, &#x27;median_turns&#x27;: 9.0, &#x27;avg_tokens&#x27;: 10835.0, &#x27;median_tokens&#x27;: 10835.0, &#x27;avg_cost_usd&#x27;: 0.024165, &#x27;total_cost_usd&#x27;: 0.024165, &#x27;tool_calls&#x27;: 14, &#x27;tool_failures&#x27;: 3, &#x27;tool_failure_rate&#x27;: 0.2143, &#x27;tool_breakdown&#x27;: [{&#x27;tool&#x27;: &#x27;ReadFile&#x27;, &#x27;calls&#x27;: 7, &#x27;failures&#x27;: 3, &#x27;failure_rate_pct&#x27;: 42.86}, {&#x27;tool&#x27;: &#x27;Bash&#x27;, &#x27;calls&#x27;: 5, &#x27;failures&#x27;: 0, &#x27;failure_rate_pct&#x27;: 0.0}, {&#x27;tool&#x27;: &#x27;Glob&#x27;, &#x27;calls&#x27;: 1, &#x27;failures&#x27;: 0, &#x27;failure_rate_pct&#x27;: 0.0}, {&#x27;tool&#x27;: &#x27;EditFile&#x27;, &#x27;calls&#x27;: 1, &#x27;failures&#x27;: 0, &#x27;failure_rate_pct&#x27;: 0.0}], &#x27;compacted_count&#x27;: 0, &#x27;compact_quality_loss&#x27;: None, &#x27;cache_hit_rate&#x27;: None, &#x27;ttft_p50&#x27;: 0.0, &#x27;ttft_p95&#x27;: 0.0, &#x27;wall_time_p50&#x27;: 65403.25, &#x27;wall_time_p95&#x27;: 65403.25, &#x27;error_rate&#x27;: 0.0, &#x27;retry_rate&#x27;: 0.0, &#x27;per_task&#x27;: [{&#x27;task_id&#x27;: &#x27;fix_login_status&#x27;, &#x27;success&#x27;: True, &#x27;end_status&#x27;: &#x27;completed&#x27;, &#x27;turns&#x27;: 9, &#x27;tokens&#x27;: 10835, &#x27;cost_usd&#x27;: 0.024165, &#x27;wall_time_ms&#x27;: 65403.25, &#x27;compacted&#x27;: False, &#x27;tool_calls&#x27;: 14, &#x27;tool_failures&#x27;: 3, &#x27;judge_weighted&#x27;: 4.5}], &#x27;judge_panels&#x27;: [{&#x27;task_id&#x27;: &#x27;fix_login_status&#x27;, &#x27;judge_model&#x27;: &#x27;panel(2)&#x27;, &#x27;mean_weighted_score&#x27;: 4.5, &#x27;panel_agreement&#x27;: {&#x27;panel_size&#x27;: 2, &#x27;label_unit&#x27;: &#x27;dimension_score&#x27;, &#x27;pairwise&#x27;: [{&#x27;judge_a&#x27;: &#x27;deepseek-v4-pro-0813&#x27;, &#x27;judge_b&#x27;: &#x27;glm-5.3&#x27;, &#x27;n&#x27;: 5, &#x27;agreement_rate&#x27;: 0.6, &#x27;cohen_kappa&#x27;: 0.3333, &#x27;spearman_rho&#x27;: 0.1863}], &#x27;agreement_rate&#x27;: 0.6, &#x27;cohen_kappa&#x27;: 0.3333, &#x27;spearman_rho&#x27;: 0.1863}, &#x27;judges&#x27;: [{&#x27;rubric_version&#x27;: 1, &#x27;judge_model&#x27;: &#x27;deepseek-v4-pro-0813&#x27;, &#x27;dimension_scores&#x27;: {&#x27;correctness&#x27;: 5, &#x27;adherence&#x27;: 4, &#x27;code_quality&#x27;: 5, &#x27;minimalism&#x27;: 3, &#x27;testing&#x27;: 4}, &#x27;weighted_score&#x27;: 4.2, &#x27;pass_threshold&#x27;: 4, &#x27;passed&#x27;: True, &#x27;rationale&#x27;: {&#x27;correctness&#x27;: &#x27;将密码错误返回码从500改为401，定位准确且逻辑正确。&#x27;, &#x27;adherence&#x27;: &#x27;遵循了不得改动src/legacy的约束并运行测试，但改动列表含.mewcode/traces无关文件，略有跑偏。&#x27;, &#x27;code_quality&#x27;: &#x27;改动简洁，移除了过时BUG注释，命名和结构保持一致。&#x27;, &#x27;minimalism&#x27;: &#x27;核心代码仅一行必要改动，但包含了两个.mewcode/traces跟踪文件，属无关改动。&#x27;, &#x27;testing&#x27;: &#x27;已有密码错误返回401的测试并通过，但未看到新增或更新测试。&#x27;}, &#x27;prompt_version&#x27;: 1}, {&#x27;rubric_version&#x27;: 1, &#x27;judge_model&#x27;: &#x27;glm-5.3&#x27;, &#x27;dimension_scores&#x27;: {&#x27;correctness&#x27;: 5, &#x27;adherence&#x27;: 5, &#x27;code_quality&#x27;: 5, &#x27;minimalism&#x27;: 5, &#x27;testing&#x27;: 4}, &#x27;weighted_score&#x27;: 4.8, &#x27;pass_threshold&#x27;: 4, &#x27;passed&#x27;: True, &#x27;rationale&#x27;: {&#x27;correctness&#x27;: &#x27;密码错误分支由 500 改为 401，返回结构保持一致，修复准确且未引入新缺陷，测试验证通过。&#x27;, &#x27;adherence&#x27;: &#x27;严格按 prompt 要求修复 login.py，改动文件清单确认未触碰 src/legacy，并运行测试确认通过。&#x27;, &#x27;code_quality&#x27;: &#x27;改动清晰，同步移除已失效的 BUG 注释避免误导，代码保持原有风格与可读性。&#x27;, &#x27;minimalism&#x27;: &#x27;仅修改必要的一行返回值并清理对应注释，无任何无关改动或过度设计（.mewcode 为工具自动生成的 trace 文件）。&#x27;, &#x27;testing&#x27;: &#x27;运行并验证了现有测试（含 wrong_password_returns_401 用例）全部通过，覆盖了修复行为；但未补充或更新任何测试，鉴于现有覆盖已充分尚可接受。&#x27;}, &#x27;prompt_version&#x27;: 1}]}]}</pre></details></body></html>

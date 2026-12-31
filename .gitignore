@@ -1,0 +1,29 @@
+config.yaml
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.mewcode/
+.claude/
+CLAUDE.md
+
+# Local artifacts & temporary eval workspaces
+artifacts/
+evals/reports/**/work/
+evals/fixtures/target-login/
+evals/fixtures/target-shop/
+*.lance/
+
+# Playwright snapshot leaks
+example-com-snapshot.md
+example-*.md
+
+# Playwright MCP 运行日志
+.playwright-mcp/

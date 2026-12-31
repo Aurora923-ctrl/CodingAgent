@@ -1,0 +1,267 @@
+{
+  "num_memories": 24,
+  "num_queries": 12,
+  "recall_at_1": 0.917,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "latency_avg_ms": 87.3,
+  "latency_p95_ms": 107.99,
+  "new_llm_calls_per_query": 0,
+  "new_llm_tokens_per_query": 0,
+  "legacy_selector_llm_calls_per_query": 1,
+  "legacy_manifest_estimated_tokens": 660,
+  "legacy_selector": {
+    "available": true,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "latency_avg_ms": 7149.6,
+    "latency_p95_ms": 10055.03,
+    "llm_calls_per_query": 1,
+    "per_query": [
+      {
+        "query": "定时任务到点没按预期跑，时间差了八个小时",
+        "returned": [
+          "scheduler_tz"
+        ]
+      },
+      {
+        "query": "容器里的时间表总是不对",
+        "returned": [
+          "scheduler_tz"
+        ]
+      },
+      {
+        "query": "启动程序提示地址已经被占用怎么办",
+        "returned": [
+          "port_busy"
+        ]
+      },
+      {
+        "query": "消息队列里待处理消息越来越多，消费者没确认",
+        "returned": [
+          "redis_stream_lag",
+          "worker_stuck"
+        ]
+      },
+      {
+        "query": "数据库连不上，说已经有太多连接",
+        "returned": [
+          "pg_pool_exhaust"
+        ]
+      },
+      {
+        "query": "查询特别慢，怎么做执行计划分析",
+        "returned": [
+          "slow_query"
+        ]
+      },
+      {
+        "query": "重复点击下单生成了好几条订单",
+        "returned": [
+          "idempotency"
+        ]
+      },
+      {
+        "query": "失败后重试把服务打垮了",
+        "returned": [
+          "retry_backoff"
+        ]
+      },
+      {
+        "query": "APScheduler 怎么解决时区问题",
+        "returned": [
+          "scheduler_tz"
+        ]
+      },
+      {
+        "query": "OOM command not allowed 怎么处理",
+        "returned": [
+          "redis_oom"
+        ]
+      },
+      {
+        "query": "TokenExpiredError 之后怎么续签",
+        "returned": [
+          "auth_token_expire"
+        ]
+      },
+      {
+        "query": "缓存同时失效把数据库压垮",
+        "returned": [
+          "cache_avalanche"
+        ]
+      }
+    ]
+  },
+  "per_query": [
+    {
+      "query": "定时任务到点没按预期跑，时间差了八个小时",
+      "truth": [
+        "scheduler_tz"
+      ],
+      "returned": [
+        "scheduler_tz",
+        "cron_misfire",
+        "worker_stuck",
+        "timeout_tuning",
+        "cache_avalanche"
+      ],
+      "correct": true
+    },
+    {
+      "query": "容器里的时间表总是不对",
+      "truth": [
+        "scheduler_tz"
+      ],
+      "returned": [
+        "docker_env",
+        "cron_misfire",
+        "scheduler_tz",
+        "docker_disk",
+        "slow_query"
+      ],
+      "correct": true
+    },
+    {
+      "query": "启动程序提示地址已经被占用怎么办",
+      "truth": [
+        "port_busy"
+      ],
+      "returned": [
+        "port_busy",
+        "conn_refused",
+        "config_override",
+        "redis_oom",
+        "timeout_tuning"
+      ],
+      "correct": true
+    },
+    {
+      "query": "消息队列里待处理消息越来越多，消费者没确认",
+      "truth": [
+        "redis_stream_lag"
+      ],
+      "returned": [
+        "redis_stream_lag",
+        "auth_token_expire",
+        "redis_oom",
+        "docker_env",
+        "scheduler_tz"
+      ],
+      "correct": true
+    },
+    {
+      "query": "数据库连不上，说已经有太多连接",
+      "truth": [
+        "pg_pool_exhaust"
+      ],
+      "returned": [
+        "pg_pool_exhaust",
+        "slow_query",
+        "idempotency",
+        "timeout_tuning",
+        "redis_oom"
+      ],
+      "correct": true
+    },
+    {
+      "query": "查询特别慢，怎么做执行计划分析",
+      "truth": [
+        "slow_query"
+      ],
+      "returned": [
+        "slow_query",
+        "log_level",
+        "cron_misfire",
+        "timeout_tuning",
+        "null_pointer"
+      ],
+      "correct": true
+    },
+    {
+      "query": "重复点击下单生成了好几条订单",
+      "truth": [
+        "idempotency"
+      ],
+      "returned": [
+        "idempotency",
+        "worker_stuck",
+        "retry_backoff",
+        "permission_denied",
+        "slow_query"
+      ],
+      "correct": true
+    },
+    {
+      "query": "失败后重试把服务打垮了",
+      "truth": [
+        "retry_backoff"
+      ],
+      "returned": [
+        "retry_backoff",
+        "port_busy",
+        "conn_refused",
+        "cron_misfire",
+        "log_level"
+      ],
+      "correct": true
+    },
+    {
+      "query": "APScheduler 怎么解决时区问题",
+      "truth": [
+        "scheduler_tz"
+      ],
+      "returned": [
+        "scheduler_tz",
+        "timeout_tuning",
+        "cron_misfire",
+        "null_pointer",
+        "git_conflict"
+      ],
+      "correct": true
+    },
+    {
+      "query": "OOM command not allowed 怎么处理",
+      "truth": [
+        "redis_oom"
+      ],
+      "returned": [
+        "redis_oom",
+        "auth_token_expire",
+        "port_busy",
+        "cron_misfire",
+        "git_conflict"
+      ],
+      "correct": true
+    },
+    {
+      "query": "TokenExpiredError 之后怎么续签",
+      "truth": [
+        "auth_token_expire"
+      ],
+      "returned": [
+        "auth_token_expire",
+        "permission_denied",
+        "git_conflict",
+        "memory_leak",
+        "port_busy"
+      ],
+      "correct": true
+    },
+    {
+      "query": "缓存同时失效把数据库压垮",
+      "truth": [
+        "cache_avalanche"
+      ],
+      "returned": [
+        "cache_avalanche",
+        "slow_query",
+        "redis_oom",
+        "idempotency",
+        "pg_pool_exhaust"
+      ],
+      "correct": true
+    }
+  ]
+}

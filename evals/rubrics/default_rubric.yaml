@@ -1,0 +1,26 @@
+# 默认 LLM-as-Judge 打分表（M5 消费）
+# 版本化管理：修订 rubric 时递增 version，保证历史评分可追溯、可复算。
+version: 1
+scale: [1, 5]
+pass_threshold: 4
+dimensions:
+  - key: correctness
+    name: 正确性
+    weight: 1.0
+    description: 是否真正解决问题，有无引入新缺陷
+  - key: adherence
+    name: 任务符合度
+    weight: 1.0
+    description: 是否按 prompt 约束执行，有无跑偏
+  - key: code_quality
+    name: 代码质量
+    weight: 1.0
+    description: 可读性、命名、结构、是否符合现有风格
+  - key: minimalism
+    name: 最小改动
+    weight: 1.0
+    description: 是否只改必要部分，有无过度设计或无关改动
+  - key: testing
+    name: 测试完整性
+    weight: 1.0
+    description: 是否补充或更新了恰当的测试

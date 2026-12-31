@@ -1,0 +1,105 @@
+tools:
+  - name: mcp__github__get_pull_request_review_comments
+    description: Retrieve review comments and unresolved discussion threads on a pull request.
+    search_terms: ["查看 PR 讨论", "pull request review comments", "PR 为什么不能合并", "review thread", "合并阻塞"]
+  - name: mcp__github__get_pull_request
+    description: Get pull request details, status, checks, and changed files.
+    search_terms: ["查看 PR 状态", "pull request details", "检查 CI", "改动文件"]
+  - name: mcp__github__create_issue
+    description: Create a new issue in a GitHub repository.
+    search_terms: ["创建 issue", "新建问题", "file a bug", "open issue"]
+  - name: mcp__github__add_issue_comment
+    description: Add a comment to an issue or pull request conversation.
+    search_terms: ["给 issue 留言", "评论 issue", "comment on issue", "回复 PR"]
+  - name: mcp__github__list_issues
+    description: List repository issues with optional state and label filters.
+    search_terms: ["列出 issue", "查看未解决问题", "open bugs", "issue list"]
+  - name: mcp__github__search_code
+    description: Search source code in repositories using a query.
+    search_terms: ["搜索代码", "查找代码", "find symbol", "code search"]
+  - name: mcp__github__get_workflow_run
+    description: Inspect a GitHub Actions workflow run and its job status.
+    search_terms: ["查看 CI 运行", "workflow run", "actions job", "构建失败原因"]
+  - name: mcp__github__merge_pull_request
+    description: Merge an approved pull request.
+    search_terms: ["合并 PR", "merge pull request", "完成合并"]
+  - name: mcp__slack__search_messages
+    description: Search messages in accessible Slack conversations.
+    search_terms: ["搜索 Slack 消息", "查找讨论", "slack search", "团队聊天记录"]
+  - name: mcp__linear__create_issue
+    description: Create a new issue in a Linear project.
+    search_terms: ["创建 Linear issue", "新建 Linear 问题", "linear create issue"]
+
+cases:
+  - query: "看看这个 PR 为什么还不能合并"
+    expected: [mcp__github__get_pull_request_review_comments]
+  - query: "查找 pull request review comments"
+    expected: [mcp__github__get_pull_request_review_comments]
+  - query: "列出这个 PR 里还没解决的 review thread"
+    expected: [mcp__github__get_pull_request_review_comments]
+  - query: "查看 PR 的讨论和合并阻塞"
+    expected: [mcp__github__get_pull_request_review_comments]
+  - query: "Get the unresolved discussion threads on this pull request"
+    expected: [mcp__github__get_pull_request_review_comments]
+  - query: "看看 PR 当前状态和 checks"
+    expected: [mcp__github__get_pull_request]
+  - query: "Get pull request details and changed files"
+    expected: [mcp__github__get_pull_request]
+  - query: "检查这个 PR 的 CI 是否通过"
+    expected: [mcp__github__get_pull_request]
+  - query: "为这个 bug 创建一个 GitHub issue"
+    expected: [mcp__github__create_issue]
+  - query: "Create a new issue in the GitHub repository"
+    expected: [mcp__github__create_issue]
+  - query: "新建一个 bug 问题单"
+    expected: [mcp__github__create_issue]
+  - query: "在 issue 里回复测试结果"
+    expected: [mcp__github__add_issue_comment]
+  - query: "Comment on this GitHub issue"
+    expected: [mcp__github__add_issue_comment]
+  - query: "给 PR 留言说修复已经提交"
+    expected: [mcp__github__add_issue_comment]
+  - query: "列出仓库里所有 open bugs"
+    expected: [mcp__github__list_issues]
+  - query: "查看还没解决的问题单"
+    expected: [mcp__github__list_issues]
+  - query: "List issues with the bug label"
+    expected: [mcp__github__list_issues]
+  - query: "在仓库中搜索这个函数的实现"
+    expected: [mcp__github__search_code]
+  - query: "Search code for the authentication handler"
+    expected: [mcp__github__search_code]
+  - query: "帮我查找代码里的 TODO 标记"
+    expected: [mcp__github__search_code]
+  - query: "这个 Actions job 为什么失败"
+    expected: [mcp__github__get_workflow_run]
+  - query: "Inspect the latest workflow run"
+    expected: [mcp__github__get_workflow_run]
+  - query: "查看最近一次 CI 运行和构建失败原因"
+    expected: [mcp__github__get_workflow_run]
+  - query: "把已批准的 PR 合并"
+    expected: [mcp__github__merge_pull_request]
+  - query: "Merge the approved pull request"
+    expected: [mcp__github__merge_pull_request]
+  - query: "搜索 Slack 里关于发布计划的讨论"
+    expected: [mcp__slack__search_messages]
+  - query: "Search Slack messages for the deployment decision"
+    expected: [mcp__slack__search_messages]
+  - query: "查找团队聊天记录里的回滚结论"
+    expected: [mcp__slack__search_messages]
+  - query: "在 Linear 项目中新建一个 issue"
+    expected: [mcp__linear__create_issue]
+  - query: "Create an issue in Linear"
+    expected: [mcp__linear__create_issue]
+  - query: "新建 Linear 问题跟踪登录异常"
+    expected: [mcp__linear__create_issue]
+  - query: "修好本地登录 bug 并把结果评论到 GitHub issue"
+    expected: [mcp__github__add_issue_comment]
+  - query: "看看 PR review thread，再搜索 Slack 里的部署结论"
+    expected: [mcp__github__get_pull_request_review_comments, mcp__slack__search_messages]
+  - query: "修复登录测试失败并在本地运行测试"
+    expected: []
+  - query: "用不存在的工具完成量子折叠"
+    expected: []
+  - query: "xyzzy_no_matching_tool_98421"
+    expected: []

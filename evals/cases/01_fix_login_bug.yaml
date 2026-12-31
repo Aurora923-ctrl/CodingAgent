@@ -1,0 +1,25 @@
+# 示例任务：bugfix。结构完整，可被 loader 直接加载；具体命令需结合目标仓库调整。
+id: fix_login_bug
+category: bugfix
+difficulty: medium
+base_commit: HEAD
+timeout_seconds: 600
+
+prompt: |
+  登录接口在密码错误时返回 500 而不是 401，请定位根因并修复，
+  不要改动无关代码，并补充对应的失败用例。
+
+setup:
+  - pip install -e .
+
+checks:
+  test_command: "pytest tests/test_login.py -q"
+  lint_command: "ruff check ."
+  must_not_modify:
+    - "src/legacy/**"
+  expected_files:
+    - "src/auth/login.py"
+
+judge:
+  rubric: default_rubric
+  pass_threshold: 4

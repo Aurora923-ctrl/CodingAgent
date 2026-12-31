@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "group": "baseline",
+    "decision_log_enabled": false,
+    "compaction_triggered": true,
+    "repeated_rejected_attempts": 1,
+    "main_llm_calls": 8,
+    "fill_calls": 4,
+    "decision_records": 0,
+    "decision_section_chars": 0,
+    "final_context_chars": 17390,
+    "extra_overhead_pct": 0.0,
+    "final_output": "任务收尾完成。"
+  },
+  "treatment": {
+    "group": "treatment",
+    "decision_log_enabled": true,
+    "compaction_triggered": true,
+    "repeated_rejected_attempts": 0,
+    "main_llm_calls": 8,
+    "fill_calls": 4,
+    "decision_records": 1,
+    "decision_section_chars": 422,
+    "final_context_chars": 26199,
+    "extra_overhead_pct": 1.61,
+    "final_output": "决策清单仍在，跳过已否决方案，继续正确路径，任务完成。"
+  }
+}
